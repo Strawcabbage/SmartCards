@@ -1,0 +1,269 @@
+@import url('https://fonts.googleapis.com/css2?family=Joan&display=swap');
+@import "tailwindcss";
+
+:root {
+  --background: #f3f4f6;
+  --dark-blue: #1e3a8a;
+  --blue: #3b82f6;
+  --green: #10b981;
+  --yellow: #f59e0b;
+  --red: #ef4444;
+  --white: #ffffff;
+  --gray: #6b7280;
+  --darkBlue: #00091D;
+  --teal: #037171;
+  --mint: #00C3C3;
+}
+
+body {
+  background-color: var(--background);
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Login screen */
+.login-screen {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 2rem;
+}
+
+.login-button, .logout-button {
+  background-color: var(--blue);
+  padding: 0.75rem 1.5rem;
+  color: var(--white);
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  border: none;
+  text-decoration: none;
+  display: inline-block;
+}
+.login-button:hover, .logout-button:hover { opacity: 0.9; }
+
+/* Layout */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem;
+}
+
+.content-container {
+  width: 100%;
+  max-width: 800px;
+  text-align: center;
+  padding: 1rem;
+}
+
+.app-title {
+  font-size: 2.5rem;
+  color: var(--dark-blue);
+  margin-bottom: 1.5rem;
+  font-weight: bold;
+  display: inline-block;
+}
+
+.app-title-image {
+  width: 75px;
+  position: relative;
+  top: 15px;
+  left: 2px;
+  display: inline-block;
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Provider selector */
+.provider-selector {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--gray);
+}
+.provider-selector select {
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--gray);
+  background-color: var(--white);
+  cursor: pointer;
+}
+
+/* View buttons */
+.button-group {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.view-button {
+  padding: 0.75rem 1.5rem;
+  color: var(--white);
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  border: none;
+}
+
+.view-button.extract { background-color: var(--blue); }
+.view-button.view { background-color: var(--green); }
+.view-button.edit { background-color: var(--yellow); }
+.view-button:hover { opacity: 0.9; }
+
+/* Section card */
+.section {
+  background-color: var(--white);
+  padding: 2rem;
+  border-radius: 1rem;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  margin-top: 1rem;
+  text-align: left;
+}
+
+.section h2 {
+  color: var(--dark-blue);
+  margin-top: 0;
+}
+
+.text-input, .file-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.75rem;
+  border: 1px solid var(--gray);
+  border-radius: 0.5rem;
+  margin-top: 0.75rem;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+textarea.text-input {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.action-button {
+  width: 100%;
+  padding: 0.75rem;
+  margin-top: 1rem;
+  color: var(--white);
+  border-radius: 0.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+  background-color: var(--green);
+  font-size: 1rem;
+}
+.action-button:hover { opacity: 0.9; }
+.action-button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.nav-button {
+  padding: 0.5rem 1rem;
+  color: var(--white);
+  background-color: var(--blue);
+  border-radius: 0.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+}
+.nav-button:hover { opacity: 0.9; }
+
+.delete-button {
+  background-color: var(--red);
+  color: var(--white);
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  margin-top: 0.5rem;
+}
+
+.term-list {
+  margin-top: 1rem;
+  padding-left: 1.5rem;
+}
+
+/* Flashcard flip card */
+.flashcard {
+  perspective: 1000px;
+  width: 320px;
+  height: 220px;
+  margin: 1rem auto;
+  cursor: pointer;
+}
+
+.flashcard-inner {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+  position: relative;
+}
+
+.flashcard-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard-front,
+.flashcard-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  background-color: var(--white);
+  padding: 1rem;
+  text-align: center;
+  border: 1px solid #e5e7eb;
+}
+
+.flashcard-back {
+  transform: rotateY(180deg);
+  background-color: #f9fafb;
+}
+
+.card-navigation {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.flashcard-edit {
+  background-color: #f9fafb;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.error-banner {
+  background-color: #fee2e2;
+  color: #991b1b;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  margin-top: 1rem;
+}
